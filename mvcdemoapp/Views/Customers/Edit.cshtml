@@ -1,0 +1,35 @@
+﻿@model mvcdemoapp.Models.Customers
+
+<h2>Edit Customer</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="CustomerId" />
+
+    <div>
+        <label>Name</label>
+        <input asp-for="CustomerName" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="CustomerEmail" type="email" />
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="CustomerPhone" type="tel" />
+    </div>
+
+    <div>
+        <label>Address</label>
+        <input asp-for="CustomerAddress" />
+    </div>
+
+    <div>
+        <label>Created At</label>
+        <input asp-for="CreatedAt" type="date" />
+    </div>
+
+    <button type="submit">Update</button>
+    <a asp-action="Index">Back to Catalog</a>
+</form>

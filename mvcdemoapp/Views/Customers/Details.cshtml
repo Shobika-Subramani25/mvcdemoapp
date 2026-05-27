@@ -1,0 +1,20 @@
+﻿@model mvcdemoapp.Models.Customers
+
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div>
+    <h3>@Model.CustomerName</h3>
+
+    <p><strong>Email:</strong> @Model.CustomerEmail</p>
+    <p><strong>Phone:</strong> @Model.CustomerPhone</p>
+    <p><strong>Address:</strong> @Model.CustomerAddress</p>
+    <p><strong>Created At: </strong>@Model.CreatedAt.ToString("yyyy-MM-dd")</p>
+</div>
+
+<br />
+
+<a asp-action="Index">Back to List</a>

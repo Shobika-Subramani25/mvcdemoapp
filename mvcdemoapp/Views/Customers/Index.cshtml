@@ -1,0 +1,40 @@
+﻿@model IEnumerable<mvcdemoapp.Models.Customers>
+
+@{
+    ViewData["Title"] = "Customer Catalog";
+}
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th scope="col">Customer Name</th>
+            <th scope="col">Customer Email</th>
+            <th scope="col">Customer Phone</th>
+            <th scope="col">Customer Address</th>
+            <th scope="col">Created At</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.CustomerName</td>
+                <td>@customer.CustomerEmail</td>
+                <td>@customer.CustomerPhone</td>
+                <td>@customer.CustomerAddress</td>
+                <td>@customer.CreatedAt.ToString("yyyy-MM-dd")</td>
+
+                <td>
+                    <a asp-action="Create">Add New Customer</a> |
+                    <a asp-action="Details" asp-route-id="@customer.CustomerId">View Details</a> |
+                    <a asp-action="Edit" asp-route-id="@customer.CustomerId">Edit Customer</a> |
+                    <a asp-action="Delete" asp-route-id="@customer.CustomerId">Delete Customer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

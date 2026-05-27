@@ -1,0 +1,30 @@
+﻿@model mvcdemoapp.Models.Products
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div>
+    <h3>@Model.ProductName</h3>
+
+    <p><strong>Description:</strong> @Model.ProductDescription</p>
+    <p><strong>Category:</strong> @Model.ProductCategory</p>
+    <p><strong>Price:</strong> @Model.ProductPrice.ToString("C")</p>
+    <p>
+        <strong>Available: </strong>
+        @if (Model.IsAvailable)
+        {
+            <span>Yes</span>
+        }
+        else
+        {
+            <span>No</span>
+        }
+    </p>
+</div>
+
+<br />
+
+<a asp-action="Index">Back to List</a>

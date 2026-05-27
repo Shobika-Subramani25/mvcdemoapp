@@ -1,0 +1,31 @@
+﻿
+@model mvcdemoapp.Models.Customers
+@{
+}
+
+<h2>Create Customer</h2>
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Customer Name: </label>
+        <input asp-for="CustomerName" />
+    </div>
+
+    <div>
+        <label>Customer Email : </label>
+        <input asp-for="CustomerEmail" />
+    </div>
+
+    <div>
+        <label>Customer Phone: </label>
+        <input asp-for="CustomerPhone" />
+    </div>
+
+    <div>
+        <label>Customer Address: </label>
+        <input asp-for="CustomerAddress"/>
+    </div>
+
+   
+    <button type="submit">Save</button>
+</form>
